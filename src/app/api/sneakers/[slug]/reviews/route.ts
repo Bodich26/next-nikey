@@ -1,10 +1,9 @@
-"use server";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/../backend/prisma/prisma-client";
 
 export async function GET(
   _: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await context.params;
@@ -26,7 +25,7 @@ export async function GET(
 
     const reviews = sneakersReviews?.reviews;
 
-    if (!reviews || reviews.length === 0) {
+    if (!reviews) {
       return NextResponse.json({
         sneakerReviews: [],
         error: "No sneakers reviews found",

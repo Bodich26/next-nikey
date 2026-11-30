@@ -1,5 +1,3 @@
-"use server";
-
 import { NextResponse } from "next/server";
 import { prisma } from "@/../backend/prisma/prisma-client";
 import { getSessionUser, generateOrderId } from "@/shared";
@@ -47,7 +45,7 @@ export async function POST() {
       quantity: item.quantity,
       price: getDiscountedPrice(
         item.colorVariant.price,
-        item.colorVariant.discount
+        item.colorVariant.discount,
       ),
     }));
 

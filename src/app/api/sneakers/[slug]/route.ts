@@ -1,10 +1,9 @@
-"use server";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/../backend/prisma/prisma-client";
 
 export async function GET(
   _: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await context.params;
   try {
@@ -52,7 +51,7 @@ export async function GET(
     if (reviewsAll > 0) {
       const sumRatings = sneakersReviews!.reviews.reduce(
         (acc, review) => acc + review.rating,
-        0
+        0,
       );
       rating = sumRatings / reviewsAll;
     }

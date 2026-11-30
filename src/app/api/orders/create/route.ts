@@ -1,5 +1,3 @@
-"use server";
-
 import { OrdersSchema } from "@/features/orders";
 import { generateOrderId, getSessionUser } from "@/shared";
 import { NextRequest, NextResponse } from "next/server";
@@ -58,7 +56,7 @@ export async function POST(req: NextRequest) {
         price: item.colorVariant.price,
         discount: item.colorVariant.discount,
         quantity: item.colorVariant.quantity,
-      })
+      }),
     );
 
     const orderItems = userDraftOrder.draftItems.map((item) => ({
@@ -68,7 +66,7 @@ export async function POST(req: NextRequest) {
       quantity: item.quantity,
       price: getDiscountedPrice(
         item.colorVariant.price,
-        item.colorVariant.discount
+        item.colorVariant.discount,
       ),
     }));
 

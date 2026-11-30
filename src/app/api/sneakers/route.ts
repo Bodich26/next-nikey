@@ -1,5 +1,3 @@
-"use server";
-
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/../backend/prisma/prisma-client";
 import { $Enums, Prisma } from "@prisma/client";
@@ -17,15 +15,15 @@ export async function GET(req: NextRequest) {
     const discount = searchParams.get("discount") || "";
     const purposeList = parseEnumArray<$Enums.PurposeType>(
       searchParams.get("purpose"),
-      ["LIFESTYLE", "RUNNING", "TRAINING"]
+      ["LIFESTYLE", "RUNNING", "TRAINING"],
     );
     const genderList = parseEnumArray<$Enums.Gender>(
       searchParams.get("gender"),
-      ["MEN", "WOMEN", "UNISEX"]
+      ["MEN", "WOMEN", "UNISEX"],
     );
     const ageList = parseEnumArray<$Enums.AgeCategory>(
       searchParams.get("age"),
-      ["ADULT", "KIDS"]
+      ["ADULT", "KIDS"],
     );
     const collectionList = parseStringArray(searchParams.get("collection"));
     const modelFilters = parseStringArray(searchParams.get("model"));
@@ -141,8 +139,8 @@ export async function GET(req: NextRequest) {
       orderBy: sortByPopular
         ? { views: sortByPopular === "more" ? "desc" : "asc" }
         : sortParam === "new"
-        ? { createdAt: "desc" }
-        : { createdAt: "desc" },
+          ? { createdAt: "desc" }
+          : { createdAt: "desc" },
     });
 
     const totalCount = await prisma.sneaker.count({ where: filters });

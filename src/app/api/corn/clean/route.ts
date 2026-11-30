@@ -1,5 +1,3 @@
-"use server";
-
 import { cleanExpiredGuestToken } from "@/shared";
 import { NextResponse } from "next/server";
 
