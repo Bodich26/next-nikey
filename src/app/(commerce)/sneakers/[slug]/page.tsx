@@ -1,11 +1,13 @@
-import { SkeletonBannerSlider } from "@/shared";
-import { BannerSlider } from "@/widgets/banner-slider";
-import { ReviewSkeleton, ReviewSneaker } from "@/widgets/review-sneaker";
-import {
-  SkeletonSneakersSection,
-  SneakerSection,
-} from "@/widgets/sneakers-section";
 import { Suspense } from "react";
+import { SkeletonBannerSlider } from "@/shared";
+import {
+  SneakerPage,
+  SneakerSkeletonPage,
+  SneakerReviewSkeleton,
+  SneakerReviewBlock,
+} from "@/widgets/sneakers/sneaker-page";
+import { BannerContentSlides } from "@/widgets/banners";
+import { getSneakersSlider } from "@/entities/sneakers";
 
 type SneakerSlug = {
   params: Promise<{
@@ -15,20 +17,20 @@ type SneakerSlug = {
 
 export default async function Sneaker({ params }: SneakerSlug) {
   const { slug } = await params;
+  const { sneakerSlider, error } = await getSneakersSlider(slug);
 
   return (
     <>
-      {/* Banner Slider */}
       <Suspense fallback={<SkeletonBannerSlider />}>
-        <BannerSlider slug={slug} variant="sneakers" />
+        <BannerContentSlides slide={sneakerSlider} showError={error} />
       </Suspense>
 
-      <Suspense fallback={<SkeletonSneakersSection />}>
-        <SneakerSection slug={slug} />
+      <Suspense fallback={<SneakerSkeletonPage />}>
+        <SneakerPage slug={slug} />
       </Suspense>
 
-      <Suspense fallback={<ReviewSkeleton />}>
-        <ReviewSneaker slug={slug} />
+      <Suspense fallback={<SneakerReviewSkeleton />}>
+        <SneakerReviewBlock slug={slug} />
       </Suspense>
     </>
   );

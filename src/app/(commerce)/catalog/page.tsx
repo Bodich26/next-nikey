@@ -1,13 +1,15 @@
+import { getCatalogSlider } from "@/entities/banners";
 import { SneakersFilterList } from "@/features";
 import { Container, SectionTitles, SkeletonBannerSlider } from "@/shared";
-import { BannerSlider } from "@/widgets/banner-slider";
+import { BannerContentSlides } from "@/widgets/banners";
 import { Suspense } from "react";
 
 export default async function Catalog() {
+  const { catalogSlider, error } = await getCatalogSlider();
   return (
     <>
       <Suspense fallback={<SkeletonBannerSlider />}>
-        <BannerSlider variant={"catalog"} />
+        <BannerContentSlides slide={catalogSlider} showError={error} />
       </Suspense>
 
       <section className="mt-20 margins-xs">

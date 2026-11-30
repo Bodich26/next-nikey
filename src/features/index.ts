@@ -1,4 +1,3 @@
-export { PromoBanner } from "./promo-banner";
 export {
   FavoritesDrawer,
   ButtonToggleFavorites,
@@ -8,7 +7,6 @@ export { CartDrawer, ButtonAddToCart, ButtonRemoveCart } from "./cart";
 export { SneakersVariantSelection } from "./sneakers";
 export { SelectSize } from "./sizes";
 export { SearchDrawer } from "./search";
-export { getCatalogSlider } from "../entities/catalog-slider";
 
 export { SneakersFilterList } from "./sneakers-filter";
 

@@ -1,35 +1,36 @@
-import { PromoBanner } from "@/features";
-import { Footer, Header } from "@/widgets";
+import { Header } from "@/widgets/header";
+import { Footer } from "@/widgets/footer";
 import { HeroGallery } from "@/widgets/hero-gallery";
-import {
-  MainCollection,
-  MainCollectionSkeleton,
-} from "@/widgets/main-collection";
 import { NikeyBlogs, NikeyBlogsSkeleton } from "@/widgets/nikey-blogs";
+import { Suspense } from "react";
 import {
   PopularSneakers,
-  SkeletonPopularSneakers,
-} from "@/widgets/popular-sneakers";
-import { Suspense } from "react";
+  PopularSneakersSkeleton,
+} from "@/widgets/sneakers/popular-sneakers";
+import {
+  BannerCollection,
+  BannerCollectionSkeleton,
+  BannerDiscount,
+} from "@/widgets/banners";
 
-export default async function Home() {
+export default function Home() {
   return (
     <div className="flex flex-col relative">
       <Header />
       <main className="flex-1">
         {/* Main Collection */}
 
-        <Suspense fallback={<MainCollectionSkeleton />}>
-          <MainCollection />
+        <Suspense fallback={<BannerCollectionSkeleton />}>
+          <BannerCollection />
         </Suspense>
 
         {/* Popular Sneakers */}
-        <Suspense fallback={<SkeletonPopularSneakers />}>
+        <Suspense fallback={<PopularSneakersSkeleton />}>
           <PopularSneakers />
         </Suspense>
 
         {/* Promo Banner */}
-        <PromoBanner />
+        <BannerDiscount />
 
         {/* Main Collection */}
         <HeroGallery />
