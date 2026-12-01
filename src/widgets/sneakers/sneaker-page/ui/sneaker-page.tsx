@@ -1,6 +1,6 @@
 import { getSneakersSlug } from "@/entities/sneakers";
-import { SneakersVariantSelection } from "@/features/sneakers";
 import { Container, GenderCorrect, SectionTitles, ShowErrors } from "@/shared";
+import { SneakerSidebarVariants } from "./sneaker-sidebar-variants";
 
 type Props = {
   slug: string;
@@ -26,7 +26,7 @@ export const SneakerPage = async ({ slug }: Props) => {
           as="h2"
           align="center"
         />
-        <SneakersVariantSelection sneaker={sneakerBySlug} rating={rating} />
+        <SneakerSidebarVariants sneaker={sneakerBySlug} rating={rating} />
       </Container>
     </section>
   );

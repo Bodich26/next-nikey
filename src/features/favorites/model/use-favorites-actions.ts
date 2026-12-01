@@ -10,7 +10,7 @@ export const useFavoriteActions = () => {
 
   const toggleFavorite = async (
     sneakerId: string,
-    isFavorite: boolean
+    isFavorite: boolean,
   ): Promise<{ success: boolean; error?: unknown }> => {
     try {
       if (isFavorite) {

@@ -1,5 +1,4 @@
-import { OrdersProvider } from "@/features/orders";
-import { PlaceOrderForm } from "@/processes";
+import { OrdersProvider, PlaceOrderForm } from "@/features/orders";
 import { Container, HeroSectionInfo, SectionTitles } from "@/shared";
 
 type SneakerSlug = {

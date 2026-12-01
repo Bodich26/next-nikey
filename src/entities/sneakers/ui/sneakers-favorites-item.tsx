@@ -4,16 +4,18 @@ import Image from "next/image";
 import clsx from "clsx";
 import { SneakerInFavorites } from "../model/type-sneakers";
 import { SneakersPrice, useGenderCapitalized } from "@/shared";
-import { ButtonRemoveFavorites } from "@/features";
 
-export const SneakersFavoritesItem = ({ sneaker }: SneakerInFavorites) => {
+export const SneakersFavoritesItem = ({
+  sneaker,
+  buttonRemove,
+}: SneakerInFavorites) => {
   const firstVariant = sneaker.variants[0];
   const hasDiscount = firstVariant?.discount && firstVariant.discount > 0;
 
   return (
     <div className="rounded-lg cart-gradient relative  flex flex-col">
       <div className="flex items-center justify-between w-full gap-2 absolute pt-2 px-2 z-10">
-        <ButtonRemoveFavorites sneakerId={sneaker.id} />
+        {buttonRemove}
         <p className={clsx("opacity-0", hasDiscount && "opacity-100")}>
           <Badge color="indigo" size="sm" className="uppercase py-1 inline">
             Sale

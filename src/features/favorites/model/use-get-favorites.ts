@@ -4,7 +4,7 @@ export const useGetFavorites = () => {
   const { data, isLoading, error } = useGetFavoritesQuery();
 
   const favoriteIds = new Set(
-    data?.favoriteItems.map((p) => p.sneakerId) || []
+    data?.favoriteItems.map((p) => p.sneakerId) || [],
   );
 
   return {

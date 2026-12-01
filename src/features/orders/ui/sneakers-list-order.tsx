@@ -1,8 +1,10 @@
 "use client";
 
-import { SneakersOrderItem } from "@/entities";
+import { SneakersOrderItem } from "@/entities/sneakers";
 import { DraftOrderItemsList } from "../model/type-orders";
 import { ShowErrors } from "@/shared";
+import { ButtonRemoveOrder } from "./button-remove-order";
+import { ButtonQuantity } from "./button-quantity";
 
 type Props = {
   sneakersOrderList: DraftOrderItemsList;
@@ -19,7 +21,14 @@ export const SneakersListOrder = ({ sneakersOrderList }: Props) => {
           <ShowErrors error={"Server Error"} type={"full"} />
         ) : (
           sneakersOrderList.map((item, index) => (
-            <SneakersOrderItem sneakers={item} key={index} />
+            <SneakersOrderItem
+              sneakers={item}
+              key={index}
+              buttonRemove={<ButtonRemoveOrder />}
+              buttonQuantity={
+                <ButtonQuantity productId={item.id} quantity={item.quantity} />
+              }
+            />
           ))
         )}
       </div>

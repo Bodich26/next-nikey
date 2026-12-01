@@ -1,21 +1,22 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-
-import { SneakerGallery } from "./sneakers-gallery";
 import { Eye, MoveLeft } from "lucide-react";
 import { GenderCorrect, SneakersPrice, StarsRating } from "@/shared";
-import { ButtonAddToCart, ButtonToggleFavorites, SelectSize } from "@/features";
 import Image from "next/image";
-import { SneakerSlug } from "@/entities";
 import clsx from "clsx";
+import { ButtonAddToCart } from "@/features/cart";
+import { ButtonToggleFavorites } from "@/features/favorites";
+import { SelectSize } from "@/features/sizes";
+import { SneakerSidebarGallery } from "./sneaker-sidebar-gallery";
+import { SneakerSlug } from "@/entities/sneakers";
 
 type Props = {
   sneaker: SneakerSlug;
   rating: number;
 };
 
-export const SneakersVariantSelection = ({ sneaker, rating }: Props) => {
+export const SneakerSidebarVariants = ({ sneaker, rating }: Props) => {
   const [mainVariants, setMainVariants] = React.useState(sneaker.variants[0]);
   const [selectedSizeId, setSelectedSizeId] = React.useState<number>(0);
 
@@ -25,7 +26,7 @@ export const SneakersVariantSelection = ({ sneaker, rating }: Props) => {
 
   return (
     <div className="flex flex-wrap md:flex-nowrap justify-between items-start gap-8 mt-8">
-      <SneakerGallery images={galleryImages} />
+      <SneakerSidebarGallery images={galleryImages} />
 
       <div className="w-[42%] min-w-0 rounded-lg border border-indigo-300 p-4 max-md:w-[100%] flex justify-between flex-col max-sm:gap-5 gap-8">
         <div className="flex justify-between items-center text-xl font-medium text-indigo-900 ">
@@ -62,7 +63,7 @@ export const SneakersVariantSelection = ({ sneaker, rating }: Props) => {
                 onClick={() => setMainVariants(variant)}
                 className={clsx(
                   "relative w-[100px] h-[100px] overflow-hidden rounded-lg cursor-pointer border-1 border-transparent",
-                  variant === mainVariants ? "!border-indigo-700" : ""
+                  variant === mainVariants ? "!border-indigo-700" : "",
                 )}
               >
                 <Image
@@ -84,7 +85,7 @@ export const SneakersVariantSelection = ({ sneaker, rating }: Props) => {
             variantId={mainVariants.id}
             sizeVariantId={selectedSizeId}
           />
-          <ButtonToggleFavorites sneakersId={sneaker.id} />
+          <ButtonToggleFavorites sneakerId={sneaker.id} />
         </div>
       </div>
     </div>

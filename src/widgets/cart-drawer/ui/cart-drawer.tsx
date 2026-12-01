@@ -6,10 +6,10 @@ import {
   DrawerItems,
   Spinner,
 } from "flowbite-react";
-import { SneakersCartItem } from "@/entities";
+import { SneakersCartItem } from "@/entities/sneakers";
 import { CircleQuantity, PriceFormat, ShowNotify, useUI } from "@/shared";
-import { useGetCart } from "../model/use-get-cart";
-import { ButtonCreateOrder } from "@/features";
+import { ButtonRemoveCart, useGetCart } from "@/features/cart";
+import { ButtonCreateOrder } from "@/features/orders";
 
 export const CartDrawer = () => {
   const { isCartOpen, openCart, closeCart } = useUI();
@@ -62,7 +62,17 @@ export const CartDrawer = () => {
               !isError &&
               cartItems.length > 0 &&
               cartItems.map((item, index) => (
-                <SneakersCartItem sneaker={item} key={index} />
+                <SneakersCartItem
+                  sneaker={item}
+                  key={index}
+                  buttonRemove={
+                    <ButtonRemoveCart
+                      sneakerId={item.sneakerId}
+                      variantId={item.colorVariantId}
+                      sizeId={item.sizeId}
+                    />
+                  }
+                />
               ))}
 
             {!isLoading && !isError && cartItems.length === 0 && (

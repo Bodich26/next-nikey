@@ -6,7 +6,7 @@ export const useAddCart = () => {
   const addToSneakerCart = async (
     sneakerId: string,
     variantId: string,
-    sizeId: number
+    sizeId: number,
   ): Promise<{ success: boolean; error?: unknown }> => {
     try {
       await addToCart({

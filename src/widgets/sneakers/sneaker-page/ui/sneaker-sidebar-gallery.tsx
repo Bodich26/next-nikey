@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useGallery } from "../model/use-gallery";
 import clsx from "clsx";
+import { useSneakerSidebarGallery } from "@/shared";
 
 type Props = {
   images: string[];
 };
 
-export const SneakerGallery = ({ images }: Props) => {
-  const { activeImage, setActiveImage } = useGallery(images);
+export const SneakerSidebarGallery = ({ images }: Props) => {
+  const { activeImage, setActiveImage } = useSneakerSidebarGallery(images);
 
   return (
     <div className="flex flex-col gap-8 w-[58%] min-w-0 max-md:w-[100%]">

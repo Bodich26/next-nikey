@@ -1,5 +1,5 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-export const contactObj = [
+export const contactListData = [
   {
     icon: Phone,
     title: "Phone",

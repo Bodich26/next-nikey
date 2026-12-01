@@ -12,16 +12,18 @@ export const ButtonAddToCart = ({
   variantId,
   sizeVariantId,
 }: Props) => {
-  const { addToSneakerCart } = useAddCart();
+  const { addToSneakerCart, isLoading } = useAddCart();
+  const isAddDisabled = !sneakerId || !variantId || isLoading || !sizeVariantId;
 
   return (
     <Button
+      disabled={isAddDisabled}
       className="uppercase w-full cursor-pointer transition-colors duration-300 gap-2"
       size="lg"
       onClick={() => addToSneakerCart(sneakerId, variantId, sizeVariantId)}
     >
       <ShoppingCart />
-      Add to cart
+      {!sizeVariantId ? "Select size" : "Add to cart"}
     </Button>
   );
 };
