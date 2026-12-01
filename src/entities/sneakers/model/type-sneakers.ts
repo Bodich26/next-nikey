@@ -2,10 +2,17 @@ import {
   CartOnSneakers,
   ColorVariant,
   ColorVariantSize,
+  DraftOrderItem,
   ProductSlider,
   Size,
   Sneaker,
 } from "@prisma/client";
+
+type SneakersOrderProps = DraftOrderItem & {
+  sneaker: Sneaker;
+  colorVariant: ColorVariant;
+  size: Size;
+};
 
 type SneakersWithVariants = Sneaker & {
   variants: ColorVariant[];
@@ -27,6 +34,7 @@ type SneakerVarianSizes = {
 };
 
 type SneakerInFavorites = {
+  buttonRemove: React.ReactNode;
   sneaker: Sneaker & {
     variants: (ColorVariant & {
       images: { url: string }[];
@@ -79,4 +87,5 @@ export type {
   SneakerSlug,
   SneakerVarianSizes,
   SearchSneakers,
+  SneakersOrderProps,
 };

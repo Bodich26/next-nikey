@@ -2,22 +2,17 @@
 import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  PaymentMethodOrder,
-  RecipientDetails,
-  SelectCouponOrder,
-  SelectDeliveryAddress,
-  SneakersListOrder,
-  TariffsDeliveryOrder,
-} from "@/features";
-import {
-  OrderFormSkeleton,
-  OrdersSchema,
-  OrdersSchemaData,
-  useGetDraftOrder,
-  useOrdersContext,
-} from "@/features/orders";
 import { ShowErrors } from "@/shared";
+import { useOrdersContext } from "../model/use-orders-context";
+import { useGetDraftOrder } from "../model/use-get-draft-order";
+import { OrdersSchema, OrdersSchemaData } from "../model/orders-schema";
+import { OrderFormSkeleton } from "./order-form-skeleton";
+import { RecipientDetails } from "./recipient-details";
+import { SelectDeliveryAddress } from "./select-delivery-address";
+import { SneakersListOrder } from "./sneakers-list-order";
+import { PaymentMethodOrder } from "./payment-method-order";
+import { TariffsDeliveryOrder } from "./tariffs-delivery-order";
+import { SelectCouponOrder } from "./select-coupon-order";
 
 type Props = {
   draftOrderId: string;

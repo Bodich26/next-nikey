@@ -1,9 +1,9 @@
-import { contactObj } from "../model/contact-info";
+import { contactListData } from "../constants";
 
 export const ContactList = () => {
   return (
     <>
-      {contactObj.map(({ title, info, icon: Icon }, index) => (
+      {contactListData.map(({ title, info, icon: Icon }, index) => (
         <dl className="flex flex-col gap-2 " key={index}>
           <div className="flex items-center gap-2 font-light flex-wrap">
             <dt className="flex items-center text-[19px]">

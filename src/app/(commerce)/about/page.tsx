@@ -1,5 +1,5 @@
-import { ContactList } from "@/entities";
-import { Banner, Container, HeroSectionInfo, SectionTitles } from "@/shared";
+import { Container, HeroSectionInfo, SectionTitles } from "@/shared";
+import { BannerContacts } from "@/widgets/banners";
 
 import Image from "next/image";
 
@@ -66,16 +66,9 @@ export default function About() {
           </div>
         </Container>
       </section>
-      <section>
-        <Banner imgUrl={"/shop.jpg"}>
-          <h3 className="uppercase text-3xl sm:text-4xl font-bold leading-none text-indigo-50">
-            We are always ready to help you!
-          </h3>
-          <div className="flex flex-col gap-3 mt-5">
-            <ContactList />
-          </div>
-        </Banner>
-      </section>
+
+      <BannerContacts />
+
       <section className="mt-20 margins-xs">
         <Container>
           <SectionTitles title={"Delivery"} as={"h3"} align={"center"} />

@@ -7,7 +7,7 @@ import Image from "next/image";
 import { buildCatalogUrl, Container } from "@/shared";
 import { Heart, Search, ShoppingCart } from "lucide-react";
 import { useScrollHeader } from "../model/use-scroll-header";
-import { UserDropdown } from "@/entities";
+import { UserDropdown } from "@/entities/user";
 import {
   Navbar,
   NavbarBrand,
@@ -17,16 +17,16 @@ import {
 } from "flowbite-react";
 
 const FavoritesDrawer = dynamic(
-  () => import("@/features").then((m) => m.FavoritesDrawer),
-  { ssr: false, loading: () => <Heart /> }
+  () => import("@/features/favorites").then((m) => m.FavoritesDrawer),
+  { ssr: false, loading: () => <Heart /> },
 );
 const CartDrawer = dynamic(
-  () => import("@/features").then((m) => m.CartDrawer),
-  { ssr: false, loading: () => <ShoppingCart /> }
+  () => import("@/widgets/cart-drawer").then((m) => m.CartDrawer),
+  { ssr: false, loading: () => <ShoppingCart /> },
 );
 const SearchDrawer = dynamic(
-  () => import("@/features").then((m) => m.SearchDrawer),
-  { ssr: false, loading: () => <Search /> }
+  () => import("@/features/search").then((m) => m.SearchDrawer),
+  { ssr: false, loading: () => <Search /> },
 );
 
 export const Header = () => {
@@ -36,7 +36,7 @@ export const Header = () => {
     <header
       className={clsx(
         "max-md:pt-0 max-md:bg-indigo-900  pt-9 fixed w-full z-30 transition-colors duration-300",
-        scrolled && "bg-indigo-900 !pt-6 !pb-6 max-md:!pt-0 max-md:!pb-0"
+        scrolled && "bg-indigo-900 !pt-6 !pb-6 max-md:!pt-0 max-md:!pb-0",
       )}
     >
       <Container>

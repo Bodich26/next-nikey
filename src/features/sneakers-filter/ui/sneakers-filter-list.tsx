@@ -9,7 +9,7 @@ import {
 import { useQueryState } from "nuqs";
 import { useGetSneakersFilter } from "../model/use-get-sneakers-filter";
 import { Select, TextInput } from "flowbite-react";
-import { SneakersCatalogItem } from "@/entities";
+import { SneakersCatalogItem } from "@/entities/sneakers";
 import { Search } from "lucide-react";
 import {
   checkboxAge,

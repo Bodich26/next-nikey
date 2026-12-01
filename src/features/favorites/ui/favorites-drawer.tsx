@@ -7,8 +7,9 @@ import {
   Spinner,
 } from "flowbite-react";
 import { CircleQuantity, ShowNotify, useDrawerState } from "@/shared";
-import { SneakersFavoritesItem } from "@/entities";
 import { useGetFavorites } from "../model/use-get-favorites";
+import { ButtonRemoveFavorites } from "./button-remove-favorites";
+import { SneakersFavoritesItem } from "@/entities/sneakers";
 
 export const FavoritesDrawer = () => {
   const { favoritesItem, isLoading, isError } = useGetFavorites();
@@ -62,7 +63,13 @@ export const FavoritesDrawer = () => {
               !isError &&
               favoritesItem.length > 0 &&
               favoritesItem.map((item, index) => (
-                <SneakersFavoritesItem sneaker={item.sneaker} key={index} />
+                <SneakersFavoritesItem
+                  sneaker={item.sneaker}
+                  key={index}
+                  buttonRemove={
+                    <ButtonRemoveFavorites sneakerId={item.sneakerId} />
+                  }
+                />
               ))}
 
             {!isLoading && !isError && favoritesItem.length === 0 && (

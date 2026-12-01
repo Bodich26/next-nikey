@@ -7,25 +7,30 @@ import { Button } from "flowbite-react";
 import { useFavoriteActions } from "../model/use-favorites-actions";
 
 interface IProps {
-  sneakersId: string;
+  sneakerId: string;
 }
 
-export const ButtonToggleFavorites = ({ sneakersId }: IProps) => {
-  const [isCooldown, setIsCooldown] = React.useState<boolean>(false);
+export const ButtonToggleFavorites = ({ sneakerId }: IProps) => {
+  const [isCooldown, setIsCooldown] = React.useState(false);
   const { favoriteIds } = useGetFavorites();
   const { toggleFavorite } = useFavoriteActions();
 
-  const isFavorite = favoriteIds.has(sneakersId);
+  const isFavorite = favoriteIds.has(sneakerId);
+  const isDisabled = !sneakerId || isCooldown;
 
-  const timeoutId = React.useRef<NodeJS.Timeout | null>(null);
+  const timeoutId = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleClick = async () => {
-    if (isCooldown) return;
+    if (isDisabled) return;
 
     setIsCooldown(true);
-    await toggleFavorite(sneakersId, isFavorite);
-
-    timeoutId.current = setTimeout(() => setIsCooldown(false), 5000);
+    try {
+      await toggleFavorite(sneakerId, isFavorite);
+    } finally {
+      timeoutId.current = setTimeout(() => {
+        setIsCooldown(false);
+      }, 5000);
+    }
   };
 
   React.useEffect(() => {
@@ -38,16 +43,19 @@ export const ButtonToggleFavorites = ({ sneakersId }: IProps) => {
 
   return (
     <Button
-      className="uppercase w-[53px] cursor-pointer transition-colors duration-300 !p-4 $"
+      type="button"
+      disabled={isDisabled}
+      onClick={handleClick}
+      aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
       size="lg"
+      className="uppercase w-[53px] !p-4 cursor-pointer transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
     >
       <Heart
-        onClick={handleClick}
         width={32}
         height={32}
         className={clsx(
-          "block stroke-indigo-50 hover:cursor-pointer transition-[fill,stroke] duration-200 ease-in-out",
-          isFavorite ? "fill-indigo-50" : "fill-transparent"
+          "pointer-events-none block stroke-indigo-50 transition-[fill,stroke] duration-200 ease-in-out",
+          isFavorite ? "fill-indigo-50" : "fill-transparent",
         )}
       />
     </Button>

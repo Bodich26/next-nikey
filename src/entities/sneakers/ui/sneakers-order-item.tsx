@@ -1,18 +1,21 @@
-import { ButtonQuantity, ButtonRemoveOrder } from "@/features";
 import { SneakersPrice } from "@/shared";
 import Link from "next/link";
 import Image from "next/image";
-import { DraftOrderItemWithDetails } from "@/features/orders/model/type-orders";
+import { SneakersOrderProps } from "../model/type-sneakers";
 
 export const SneakersOrderItem = ({
   sneakers,
+  buttonRemove,
+  buttonQuantity,
 }: {
-  sneakers: DraftOrderItemWithDetails;
+  sneakers: SneakersOrderProps;
+  buttonRemove: React.ReactNode;
+  buttonQuantity: React.ReactNode;
 }) => {
   const { sneaker, colorVariant, size } = sneakers;
   return (
     <div className="w-full relative rounded-lg border border-indigo-300 p-4 flex gap-4 max-lg:flex-col">
-      <ButtonRemoveOrder />
+      {buttonRemove}
       <div className="relative w-full min-w-[20%] h-[150px] ">
         <Image
           src={
@@ -53,7 +56,7 @@ export const SneakersOrderItem = ({
 
         <div className="flex justify-between items-center">
           <span className="font-semibold">Quantity:</span>
-          <ButtonQuantity productId={1} quantity={1} />
+          {buttonQuantity}
         </div>
 
         <div className="flex justify-between items-center">

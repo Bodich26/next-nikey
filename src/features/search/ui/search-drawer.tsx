@@ -6,7 +6,7 @@ import { Drawer, DrawerHeader, DrawerItems, TextInput } from "flowbite-react";
 
 import { ShowNotify, useDrawerState } from "@/shared";
 import { useGetSearchSneaker } from "../model/use-get-search-sneakers";
-import { SneakersSearchItem } from "@/entities";
+import { SneakersSearchItem } from "@/entities/sneakers";
 
 export const SearchDrawer = () => {
   const [searchSneakers, setSearchSneakers] = React.useState("");
