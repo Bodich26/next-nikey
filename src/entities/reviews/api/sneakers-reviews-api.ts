@@ -1,13 +1,12 @@
+import { API_ROUTES } from "@/../routes";
 import { SneakersReviewsResponse } from "../model/type-reviews";
 
 export async function getSneakersReviews(
-  slug: string
+  slug: string,
 ): Promise<SneakersReviewsResponse> {
+  const API_URL = `${API_ROUTES.BASE_URL}${API_ROUTES.SNEAKERS.REVIEWS(slug)}`;
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_SNEAKERS_URL}/${slug}/reviews`,
-      { cache: "no-cache" }
-    );
+    const response = await fetch(API_URL, { cache: "no-cache" });
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);

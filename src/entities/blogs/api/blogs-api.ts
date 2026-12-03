@@ -1,8 +1,10 @@
+import { API_ROUTES } from "@/../routes";
 import { BlogsResponse } from "../model/type-blogs";
 
 export async function getBlogs(): Promise<BlogsResponse> {
+  const API_URL = `${API_ROUTES.BASE_URL}${API_ROUTES.BLOGS}`;
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs`, {
+    const response = await fetch(API_URL, {
       cache: "no-cache",
     });
 

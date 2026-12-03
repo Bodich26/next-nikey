@@ -1,11 +1,10 @@
+import { API_ROUTES } from "@/../routes";
 import { CatalogRes } from "../model/type-banners";
 
 export async function getCatalogSlider() {
+  const API_URL = `${API_ROUTES.BASE_URL}${API_ROUTES.CONTENTS.CATALOG}`;
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/contents/catalog-slider`,
-      { cache: "no-cache" },
-    );
+    const response = await fetch(API_URL, { cache: "no-cache" });
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);

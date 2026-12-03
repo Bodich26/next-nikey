@@ -15,6 +15,7 @@ import {
   NavbarLink,
   NavbarToggle,
 } from "flowbite-react";
+import { PUBLIC_ROUTES } from "@/../routes";
 
 const FavoritesDrawer = dynamic(
   () => import("@/features/favorites").then((m) => m.FavoritesDrawer),
@@ -113,7 +114,7 @@ export const Header = () => {
             <NavbarLink href={buildCatalogUrl({ age: "kids" })}>
               Kids
             </NavbarLink>
-            <NavbarLink href="/about">About us</NavbarLink>
+            <NavbarLink href={PUBLIC_ROUTES.ABOUT}>About us</NavbarLink>
             <div className="lg:ml-16 flex items-center gap-5 max-md:justify-end max-md:mt-7">
               <SearchDrawer />
               <FavoritesDrawer />

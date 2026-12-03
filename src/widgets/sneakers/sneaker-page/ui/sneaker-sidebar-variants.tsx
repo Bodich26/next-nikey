@@ -10,6 +10,7 @@ import { ButtonToggleFavorites } from "@/features/favorites";
 import { SelectSize } from "@/features/sizes";
 import { SneakerSidebarGallery } from "./sneaker-sidebar-gallery";
 import { SneakerSlug } from "@/entities/sneakers";
+import { PUBLIC_ROUTES } from "@/../routes";
 
 type Props = {
   sneaker: SneakerSlug;
@@ -30,7 +31,7 @@ export const SneakerSidebarVariants = ({ sneaker, rating }: Props) => {
 
       <div className="w-[42%] min-w-0 rounded-lg border border-indigo-300 p-4 max-md:w-[100%] flex justify-between flex-col max-sm:gap-5 gap-8">
         <div className="flex justify-between items-center text-xl font-medium text-indigo-900 ">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href={PUBLIC_ROUTES.HOME} className="flex items-center gap-3">
             <MoveLeft /> back
           </Link>
           <span className=" inline-flex items-center gap-1">

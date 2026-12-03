@@ -1,4 +1,4 @@
-import { Container, FooterMenu } from "@/shared";
+import { Container, FooterMenu, LogoText } from "@/shared";
 import Image from "next/image";
 import Link from "next/link";
 import { FooterAdvantages } from "../model/footer-advantages";
@@ -30,9 +30,7 @@ export const Footer = () => {
         </div>
         <div className="flex sm:justify-between justify-center flex-wrap sm:flex-nowrap max-sm:flex-col-reverse mb-16 gap-2 max-sm:gap-12 items-center">
           <div className="sm:w-[400px] text-center sm:text-left">
-            <Link href="/" className="inline-block">
-              <Image src="/logo.svg" alt="logo" width={136} height={0} />
-            </Link>
+            <LogoText />
             <p className="text-base leading-normal font-light text-indigo-50 mt-3 mb-9">
               Step into style. Discover the latest Nike sneakers for every step
               of your journey.

@@ -1,7 +1,7 @@
 import { cartApi } from "@/features/cart";
 import { favoritesApi } from "@/features/favorites";
-import { ordersApi } from "@/features/orders/api";
-import { searchSneakersApi } from "@/features/search/api/search-sneakers-api";
+import { ordersApi } from "@/features/orders";
+import { searchSneakersApi } from "@/features/search";
 import { sneakersFilterApi } from "@/features/sneakers-filter";
 import { configureStore } from "@reduxjs/toolkit";
 
@@ -19,7 +19,7 @@ export const store = configureStore({
       cartApi.middleware,
       searchSneakersApi.middleware,
       sneakersFilterApi.middleware,
-      ordersApi.middleware
+      ordersApi.middleware,
     ),
 });
 
