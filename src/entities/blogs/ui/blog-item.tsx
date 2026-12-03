@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Blog } from "@prisma/client";
 import Link from "next/link";
+import { PUBLIC_ROUTES } from "@/../routes";
 
 type BlogsProps = {
   blog: Blog;
@@ -15,7 +16,7 @@ export const BlogItem = ({ blog }: BlogsProps) => {
       <div className="p-2 flex flex-col flex-1">
         <Link
           className="text-xl font-bold text-indigo-900 leading-none mb-2 mt-3"
-          href={`/blogs/${blog.slug}`}
+          href={`${PUBLIC_ROUTES.BLOGS.BY_SLUG(blog.slug)}`}
         >
           {blog.title}
         </Link>

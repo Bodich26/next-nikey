@@ -21,3 +21,4 @@ export { SkeletonBlogsItem } from "./skeleton-blogs-item";
 export { SkeletonBannerSlider } from "./skeleton-banner-slider";
 export { SkeletonReviewItem } from "./skeleton-review-item";
 export { ContactList } from "./contact-list";
+export { LogoText } from "./logo-text";

@@ -1,13 +1,12 @@
+import { API_ROUTES } from "@/../routes";
 import { CollectionResponse } from "../model/type-banners";
 
 export async function getCollectionBanner(): Promise<CollectionResponse> {
+  const API_URL = `${API_ROUTES.BASE_URL}${API_ROUTES.COLLECTIONS}`;
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/collections`,
-      {
-        cache: "no-store",
-      },
-    );
+    const response = await fetch(API_URL, {
+      cache: "no-store",
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);

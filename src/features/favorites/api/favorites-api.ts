@@ -6,21 +6,22 @@ import {
   RemoveFavoritesReq,
   RemoveFavoritesRes,
 } from "../model/type-favorites";
+import { API_ROUTES } from "@/../routes";
 
 export const favoritesApi = createApi({
   reducerPath: "favoritesApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_API_USER_URL,
+    baseUrl: `${API_ROUTES.BASE_URL}/${API_ROUTES.USER.ROOT}`,
   }),
   tagTypes: ["Favorites"],
   endpoints: (builder) => ({
     getFavorites: builder.query<FavoritesRes, void>({
-      query: () => "/favorites",
+      query: () => `${API_ROUTES.USER.FAVORITES}`,
       providesTags: ["Favorites"],
     }),
     addToFavorites: builder.mutation<AddToFavoritesRes, AddToFavoritesReq>({
       query: ({ sneakerId }) => ({
-        url: "/favorites",
+        url: `${API_ROUTES.USER.FAVORITES}`,
         method: "POST",
         body: { sneakerId },
       }),
@@ -28,7 +29,7 @@ export const favoritesApi = createApi({
     }),
     removeFavorites: builder.mutation<RemoveFavoritesRes, RemoveFavoritesReq>({
       query: ({ sneakerId }) => ({
-        url: "/favorites",
+        url: `${API_ROUTES.USER.FAVORITES}`,
         method: "DELETE",
         body: { sneakerId },
       }),

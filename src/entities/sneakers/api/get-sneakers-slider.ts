@@ -1,13 +1,12 @@
+import { API_ROUTES } from "@/../routes";
 import { SneakersSliderResponse } from "../model/type-sneakers";
 
 export async function getSneakersSlider(
-  slug: string
+  slug: string,
 ): Promise<SneakersSliderResponse> {
+  const API_URL = `${API_ROUTES.BASE_URL}${API_ROUTES.SNEAKERS.SLIDER(slug)}`;
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_SNEAKERS_URL}/${slug}/slider`,
-      { cache: "no-cache" }
-    );
+    const response = await fetch(API_URL, { cache: "no-cache" });
 
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);

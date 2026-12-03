@@ -17,3 +17,5 @@ export { useOrdersContext } from "./model/use-orders-context";
 export { OrdersProvider } from "./ui/orders-provider";
 
 export { PlaceOrderForm } from "./ui/place-order-form";
+
+export { ordersApi } from "./api/orders-api";

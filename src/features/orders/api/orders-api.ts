@@ -5,28 +5,29 @@ import {
   CreateOrderRes,
   CreateOrderReq,
 } from "../model/type-orders";
+import { API_ROUTES } from "@/../routes";
 
 export const ordersApi = createApi({
   reducerPath: "ordersApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_API_URL,
+    baseUrl: `${API_ROUTES.BASE_URL}`,
   }),
   tagTypes: ["Orders"],
   endpoints: (builder) => ({
     getDraftOrder: builder.query<DraftOrderApiRes, string>({
-      query: (id) => `/orders/${id}`,
+      query: (id) => `${API_ROUTES.ORDERS.BY_ID(id)}`,
       providesTags: ["Orders"],
     }),
     createDraftOrder: builder.mutation<DraftOrderIdApiRes, void>({
       query: () => ({
-        url: "/orders",
+        url: `${API_ROUTES.ORDERS.ROOT}`,
         method: "POST",
       }),
       invalidatesTags: ["Orders"],
     }),
     createOrder: builder.mutation<CreateOrderRes, CreateOrderReq>({
       query: (orderData) => ({
-        url: "/orders/create",
+        url: `${API_ROUTES.ORDERS.CREATE}`,
         method: "POST",
         body: orderData,
       }),
