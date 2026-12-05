@@ -3,10 +3,10 @@ import React from "react";
 
 import { Checkbox, Label } from "flowbite-react";
 import { checkboxTheme, labelTheme } from "../model/checkbox-filter-list";
-import { CheckboxGroupProps } from "../model/type-sneakers-filter";
+import { CheckboxGroupProps } from "../model/type-catalog";
 import { useSelectedCheckboxValues } from "../model/use-selected-checkbox-values";
 
-export const SneakersCheckboxGroup = ({
+export const CatalogCheckboxGroup = ({
   title,
   name,
   options,

@@ -2,7 +2,6 @@ import { cartApi } from "@/features/cart";
 import { favoritesApi } from "@/features/favorites";
 import { ordersApi } from "@/features/orders";
 import { searchSneakersApi } from "@/features/search";
-import { sneakersFilterApi } from "@/features/sneakers-filter";
 import { configureStore } from "@reduxjs/toolkit";
 
 export const store = configureStore({
@@ -10,7 +9,6 @@ export const store = configureStore({
     [favoritesApi.reducerPath]: favoritesApi.reducer,
     [cartApi.reducerPath]: cartApi.reducer,
     [searchSneakersApi.reducerPath]: searchSneakersApi.reducer,
-    [sneakersFilterApi.reducerPath]: sneakersFilterApi.reducer,
     [ordersApi.reducerPath]: ordersApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
@@ -18,7 +16,6 @@ export const store = configureStore({
       favoritesApi.middleware,
       cartApi.middleware,
       searchSneakersApi.middleware,
-      sneakersFilterApi.middleware,
       ordersApi.middleware,
     ),
 });
