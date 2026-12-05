@@ -8,7 +8,7 @@ type Collection = {
   slug: string | null;
 } | null;
 
-type CartItem = Sneaker & {
+export type SneakerCatalogEntity = Sneaker & {
   collection: Collection;
   variants: (ColorVariant & {
     sizes: ColorVariantSize[];
@@ -17,22 +17,35 @@ type CartItem = Sneaker & {
   purposes: Purpose[];
 };
 
-type SneakersFilterRes = {
-  sneakers: CartItem[];
+export type SneakersFilterRes = {
+  sneakers: SneakerCatalogEntity[];
   success?: boolean;
   error?: string;
   totalCount?: number;
 };
 
-type Option = {
+export type SneakersFilterParams = {
+  search?: string;
+  discount?: string[];
+  purpose?: string[];
+  collection?: string[];
+  model?: string[];
+  gender?: string[];
+  age?: string[];
+  size?: string[];
+  sortByPrice?: string;
+  sortByPopular?: string;
+  offset?: number;
+  limit?: number;
+};
+
+export type Option = {
   id: string;
   label: string;
 };
 
-type CheckboxGroupProps = {
+export type CheckboxGroupProps = {
   title: string;
   name: string;
   options: Option[];
 };
-
-export type { SneakersFilterRes, CheckboxGroupProps };

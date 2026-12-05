@@ -1,5 +1,5 @@
 import { getCatalogSlider } from "@/entities/banners";
-import { SneakersFilterList } from "@/features/sneakers-filter";
+import { CatalogFilterList } from "@/entities/catalog";
 import { Container, SectionTitles, SkeletonBannerSlider } from "@/shared";
 import { BannerContentSlides } from "@/widgets/banners";
 import { Suspense } from "react";
@@ -15,7 +15,7 @@ export default async function Catalog() {
       <section className="mt-20 margins-xs">
         <Container>
           <SectionTitles title={"Sneakers"} as={"h3"} align={"center"} />
-          <SneakersFilterList />
+          <CatalogFilterList />
         </Container>
       </section>
     </>

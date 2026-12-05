@@ -1,4 +1,5 @@
 "use client";
+
 import React from "react";
 import {
   PaginationControl,
@@ -6,8 +7,12 @@ import {
   SkeletonSneakersItem,
   useDebounce,
 } from "@/shared";
-import { useQueryState } from "nuqs";
-import { useGetSneakersFilter } from "../model/use-get-sneakers-filter";
+import {
+  parseAsArrayOf,
+  parseAsInteger,
+  parseAsString,
+  useQueryState,
+} from "nuqs";
 import { Select, TextInput } from "flowbite-react";
 import { SneakersCatalogItem } from "@/entities/sneakers";
 import { Search } from "lucide-react";
@@ -20,9 +25,11 @@ import {
   checkboxSize,
   checkboxSneakersModel,
 } from "../model/checkbox-filter-list";
-import { SneakersCheckboxGroup } from "./sneakers-checkbox-group";
-import { useGetSearchParams } from "../model/use-get-search-params";
 import { useResetFilter } from "../model/use-reset-filters";
+import { useCatalogFilter } from "../model/use-catalog-filter";
+import { CatalogCheckboxGroup } from "./catalog-checkbox-group";
+
+const LIMIT = 12;
 
 const allGroups = [
   ...checkboxDiscount,
@@ -34,13 +41,9 @@ const allGroups = [
   ...checkboxSize,
 ];
 
-export const SneakersFilterList = () => {
-  const { queryString } = useGetSearchParams();
-  const { sneakers, isLoading, isError, totalCount } =
-    useGetSneakersFilter(queryString);
+export const CatalogFilterList = () => {
   const [search, setSearch] = useQueryState("search", { defaultValue: "" });
   const [searchValue, setSearchValue] = React.useState(search);
-
   const debouncedSearch = useDebounce(searchValue, 800);
 
   const [sortByPrice, setSortByPrice] = useQueryState("sortByPrice", {
@@ -49,12 +52,49 @@ export const SneakersFilterList = () => {
   const [sortByPopular, setSortByPopular] = useQueryState("sortByPopular", {
     defaultValue: "",
   });
+  const [offset, setOffset] = useQueryState(
+    "offset",
+    parseAsInteger.withDefault(0),
+  );
+
+  const arrayParser = parseAsArrayOf(parseAsString).withDefault([]);
+  const [discount] = useQueryState("discount", arrayParser);
+  const [purpose] = useQueryState("purpose", arrayParser);
+  const [collection] = useQueryState("collection", arrayParser);
+  const [model] = useQueryState("model", arrayParser);
+  const [gender] = useQueryState("gender", arrayParser);
+  const [age] = useQueryState("age", arrayParser);
+  const [size] = useQueryState("size", arrayParser);
 
   const { handleResetFiltersAndSearch, hasActiveFilters } = useResetFilter();
 
   React.useEffect(() => {
     setSearch(debouncedSearch || "");
-  }, [debouncedSearch, setSearch]);
+    setOffset(0);
+  }, [debouncedSearch, setSearch, setOffset]);
+
+  const {
+    sneakers,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    isPlaceholderData,
+    totalCount,
+  } = useCatalogFilter({
+    search: debouncedSearch,
+    discount,
+    purpose,
+    collection,
+    model,
+    gender,
+    age,
+    size,
+    sortByPrice,
+    sortByPopular,
+    offset,
+    limit: LIMIT,
+  });
 
   return (
     <div className="flex justify-between items-start gap-8 mt-8">
@@ -82,7 +122,7 @@ export const SneakersFilterList = () => {
         />
 
         {allGroups.map((group) => (
-          <SneakersCheckboxGroup
+          <CatalogCheckboxGroup
             key={group.name}
             title={group.title}
             name={group.name}
@@ -94,10 +134,16 @@ export const SneakersFilterList = () => {
       <div className="flex-1">
         <div className="flex justify-between items-center text-indigo-900 font-medium text-base leading-none gap-2">
           <p className="inline-flex gap-2 items-center">
-            Result: {isLoading ? "loading... " : sneakers.length}
+            Result: {isPending ? "loading..." : totalCount}
+            {isFetching && !isPending && (
+              <span className="text-xs text-indigo-400">updating...</span>
+            )}
             {hasActiveFilters && (
               <span
-                onClick={() => handleResetFiltersAndSearch(setSearchValue)}
+                onClick={() => {
+                  handleResetFiltersAndSearch(setSearchValue);
+                  setOffset(0);
+                }}
                 className="text-indigo-600 text-sm underline ml-auto cursor-pointer"
               >
                 reset filters
@@ -111,7 +157,10 @@ export const SneakersFilterList = () => {
               id="byPrice"
               required
               value={sortByPrice}
-              onChange={(e) => setSortByPrice(e.target.value || "")}
+              onChange={(e) => {
+                setSortByPrice(e.target.value || "");
+                setOffset(0);
+              }}
               theme={{
                 base: "w-[172px]",
                 field: {
@@ -130,7 +179,10 @@ export const SneakersFilterList = () => {
               id="sortRating"
               value={sortByPopular}
               required
-              onChange={(e) => setSortByPopular(e.target.value || "")}
+              onChange={(e) => {
+                setSortByPopular(e.target.value || "");
+                setOffset(0);
+              }}
               theme={{
                 base: "w-[172px]",
                 field: {
@@ -147,31 +199,42 @@ export const SneakersFilterList = () => {
             </Select>
           </div>
         </div>
-        <div className="grid gap-8 grid-cols-[repeat(auto-fit,_minmax(220px,_1fr))] mt-5 ">
-          {isLoading && (
+
+        <div
+          className={`grid gap-8 grid-cols-[repeat(auto-fit,_minmax(220px,_1fr))] mt-5 transition-opacity ${
+            isPlaceholderData ? "opacity-60" : "opacity-100"
+          }`}
+        >
+          {isPending && (
             <>
-              {Array.from({ length: 12 }).map((_, index) => (
+              {Array.from({ length: LIMIT }).map((_, index) => (
                 <SkeletonSneakersItem key={index} />
               ))}
             </>
           )}
 
-          {!isLoading && isError && <ShowErrors error={isError} type="full" />}
+          {!isPending && isError && (
+            <ShowErrors
+              error={error instanceof Error ? error.message : "Error loading"}
+              type="full"
+            />
+          )}
 
-          {!isLoading &&
+          {!isPending &&
             !isError &&
             sneakers.length > 0 &&
-            sneakers.map((item, index) => (
-              <SneakersCatalogItem sneaker={item} key={index} />
+            sneakers.map((item) => (
+              <SneakersCatalogItem sneaker={item} key={item.id} />
             ))}
 
-          {!isLoading && !isError && sneakers.length === 0 && (
+          {!isPending && !isError && sneakers.length === 0 && (
             <ShowErrors error="Sneakers not found" type="empty" />
           )}
         </div>
+
         <PaginationControl
           totalCount={totalCount}
-          limit={12}
+          limit={LIMIT}
           paramName="offset"
         />
       </div>
