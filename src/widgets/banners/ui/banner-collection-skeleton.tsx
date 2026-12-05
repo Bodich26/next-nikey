@@ -1,4 +1,5 @@
 import { Container } from "@/shared";
+import Image from "next/image";
 
 export const BannerCollectionSkeleton = () => {
   return (
@@ -9,29 +10,65 @@ export const BannerCollectionSkeleton = () => {
           role="status"
         >
           <div className="flex flex-col-reverse lg:flex-row justify-between items-center mt-20">
-            <div className="lg:max-w-[500px] mt-9 md:max-w-full text-center sm:text-start">
-              <div className="flex flex-col justify-center sm:justify-start items-stretch">
-                <div className="bg-indigo-300 w-[320px] h-[60px] rounded-md" />
-                <div className="bg-indigo-300 w-[500px] h-[60px] rounded-md mt-2" />
+            <div className="flex flex-col gap-5 w-full lg:max-w-[500px] items-center sm:items-start">
+              {/* Заголовок */}
+              <div className="relative h-[88px] sm:h-[122px] w-full max-w-[500px] max-[1023px]:max-w-[700px]! max-[1023px]:h-[72px]! rounded-xl bg-indigo-200/20 overflow-hidden max-[1023px]:mt-9">
+                <div className="banner-skeleton-shimmer" />
               </div>
-              <div className="bg-indigo-300 mt-5 w-[420px] h-[25px] rounded-md" />
-              <div className="bg-indigo-300 mt-2 w-[500px] h-[25px] rounded-md" />
-              <div className="bg-indigo-300 mt-2 w-[500px] h-[25px] rounded-md" />
-              <div className="bg-indigo-300 mt-2 w-[250px] h-[25px] rounded-md" />
-              <div className="flex justify-center sm:justify-start mt-9">
-                <div className="uppercase w-[225px] h-[48px] bg-indigo-700 rounded-md" />
+
+              {/* Описание */}
+              <div className="flex flex-col gap-3.5 w-full items-center sm:items-start">
+                <div className="relative h-6 w-full max-w-[648px] rounded-md bg-indigo-200/15 overflow-hidden">
+                  <div className="banner-skeleton-shimmer" />
+                </div>
+                <div className="relative h-6 w-11/12 max-w-[648px] rounded-md bg-indigo-200/15 overflow-hidden">
+                  <div className="banner-skeleton-shimmer" />
+                </div>
+                <div className="relative h-6 w-4/5 max-w-[550px] rounded-md bg-indigo-200/15 overflow-hidden">
+                  <div className="banner-skeleton-shimmer" />
+                </div>
+              </div>
+
+              {/* Кнопка */}
+              <div className="relative mt-2 h-12 w-44 rounded-lg bg-indigo-300/20 overflow-hidden">
+                <div className="banner-skeleton-shimmer" />
               </div>
             </div>
+
             <div className="relative w-full overflow-hidden">
               <div className="relative w-full flex justify-center items-center">
-                <div className="slider-bg-card w-[280px] h-[480px] sm:h-[600px] sm:w-[350px] md:w-[410px] md:h-[745px] rounded-xl bg-indigo-900 p-6 flex flex-col justify-between">
-                  <div className="w-[60px] h-[60px] rounded-md bg-indigo-300" />
+                <div className="slider-bg-card w-[280px] h-[480px] sm:h-[600px] sm:w-[350px] md:w-[410px] md:h-[745px] rounded-xl opacity-50 bg-indigo-900 p-6 flex flex-col justify-between">
+                  <div className="relative h-[60px] w-full max-w-[60px] rounded-xl bg-indigo-200/20 overflow-hidden">
+                    <div className="banner-skeleton-shimmer" />
+                  </div>
                   <div>
-                    <div className="h-[46px] bg-indigo-300 rounded-md w-[230px] mb-3" />
-                    <div className="h-[50px] bg-indigo-300 rounded-md w-[290px] mb-2" />
+                    <div className="relative h-[40px] w-full max-w-[230px] rounded-xl bg-indigo-200/20 overflow-hidden mb-3">
+                      <div className="banner-skeleton-shimmer" />
+                    </div>
+                    <div className="relative h-[50px] w-full max-w-[290px] rounded-xl bg-indigo-200/20 overflow-hidden mb-2">
+                      <div className="banner-skeleton-shimmer" />
+                    </div>
                   </div>
                 </div>
-                <div className="w-[520px] h-[355px] absolute slider-xs-bottom slider-xs-left sm:left-[13%] lg:left-[-3%] lg:w-[814px] md:w-[70%] sm:w-[65%] md:bottom-[35%] bottom-[40%] rotate-[-21.51deg] z-10" />
+
+                {/* Кроссовок по сетке оригинала */}
+                <div className="absolute slider-xs-bottom max-[440px]:translate-y-[17%] max-[440px]:translate-x-[5%] max-[440px]:w-[98%] max-[640px]:translate-x-[16%] slider-xs-left sm:left-[13%] lg:left-[5%] lg:w-[95%] md:w-[70%] sm:w-[65%] max-[640px]:w-[80%] md:bottom-[22%] bottom-[40%] z-10 pointer-events-none">
+                  <div className="relative sneaker-rim-pulse">
+                    <Image
+                      src="/sneaker-skeleton.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width={520}
+                      height={355}
+                      className="w-full h-auto object-contain select-none"
+                    />
+
+                    <div
+                      aria-hidden="true"
+                      className="sneaker-masked-beam absolute inset-0"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ export async function getCollectionBanner(): Promise<CollectionResponse> {
   const API_URL = `${API_ROUTES.BASE_URL}${API_ROUTES.COLLECTIONS}`;
   try {
     const response = await fetch(API_URL, {
-      cache: "no-store",
+      cache: "force-cache",
     });
 
     if (!response.ok) {

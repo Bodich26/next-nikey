@@ -1,12 +1,12 @@
-import { Container, HeroSectionInfo, SectionTitles } from "@/shared";
-import { BannerContacts } from "@/widgets/banners";
+import { Container, SectionTitles } from "@/shared";
+import { BannerContacts, BannerStaticInfo } from "@/widgets/banners";
 
 import Image from "next/image";
 
 export default function About() {
   return (
     <>
-      <HeroSectionInfo
+      <BannerStaticInfo
         title={"Our Sneakers — Style and Comfort Combined"}
         description={
           "We offer sneakers that seamlessly combine style, comfort, and cutting-edge innovation. Whether it's a classic or a new release, each pair is designed with care to ensure your comfort and enhance your unique style with every step you take."

@@ -59,6 +59,7 @@ export const BannerContentSlides = ({ slide, showError }: BannerSlideProps) => {
                         fill
                         src={item.image}
                         alt={item.title}
+                        priority
                       />
                       <div className="absolute rounded-lg inset-0 bg-[#362F78]/50 z-10" />
                     </div>
