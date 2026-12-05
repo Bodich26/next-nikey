@@ -149,3 +149,78 @@
     }
   }
 }
+
+.banner-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(224, 231, 255, 0.22) 50%,
+    transparent 100%
+  );
+  animation: banner-shimmer-slow 3.6s ease-in-out infinite;
+}
+
+.sneaker-rim-pulse {
+  animation: sneaker-rim-glow 5s ease-in-out infinite;
+}
+
+.sneaker-masked-beam {
+  -webkit-mask-image: url("/sneaker-skeleton.svg");
+  mask-image: url("/sneaker-skeleton.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  overflow: hidden;
+}
+
+.sneaker-masked-beam::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(165, 243, 252, 0.14) 35%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(165, 180, 252, 0.14) 65%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: sneaker-beam-glide 5s ease-in-out infinite;
+}
+
+@keyframes banner-shimmer-slow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sneaker-rim-glow {
+  0%,
+  100% {
+    transform: translateY(0px);
+    filter: brightness(0.85) drop-shadow(0 0 6px rgba(129, 140, 248, 0.35));
+  }
+  50% {
+    transform: translateY(-4px);
+    filter: brightness(1.1) drop-shadow(0 0 18px rgba(224, 242, 254, 0.85));
+  }
+}
+
+@keyframes sneaker-beam-glide {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}

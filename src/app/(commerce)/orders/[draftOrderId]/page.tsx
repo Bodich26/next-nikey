@@ -1,5 +1,6 @@
 import { OrdersProvider, PlaceOrderForm } from "@/features/orders";
-import { Container, HeroSectionInfo, SectionTitles } from "@/shared";
+import { Container, SectionTitles } from "@/shared";
+import { BannerStaticInfo } from "@/widgets/banners";
 
 type SneakerSlug = {
   params: Promise<{
@@ -11,7 +12,7 @@ export default async function Orders({ params }: SneakerSlug) {
   const { draftOrderId } = await params;
   return (
     <OrdersProvider>
-      <HeroSectionInfo
+      <BannerStaticInfo
         title={"Secure Checkout – Fast & Easy Delivery"}
         description={
           "Finalize your purchase with confidence. We offer safe payment options and fast nationwide shipping to your door. Your sneakers are just a few clicks away!"

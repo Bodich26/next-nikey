@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import { HydrationWrapper, UIProvider } from "@/shared";
+import { UIProvider } from "@/shared";
 import { StoreProvider } from "./redux";
 
 const inter = Inter({
@@ -25,9 +25,7 @@ export default function RootLayout({
       <html lang="en">
         <body className={`${inter} antialiased`}>
           <StoreProvider>
-            <HydrationWrapper>
-              <UIProvider>{children}</UIProvider>
-            </HydrationWrapper>
+            <UIProvider>{children}</UIProvider>
           </StoreProvider>
         </body>
       </html>
