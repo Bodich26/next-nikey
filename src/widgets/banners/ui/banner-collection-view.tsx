@@ -19,7 +19,7 @@ type Props = {
 export const BannerCollectionView = ({ collection }: Props) => {
   return (
     <div className="flex flex-col-reverse lg:flex-row justify-between items-center mt-20">
-      <div className="lg:max-w-[500px] mt-9 md:max-w-full text-center sm:text-start">
+      <div className="lg:max-w-[500px] mt-9 md:max-w-full text-center sm:text-start z-0">
         <div className="flex gap-4 justify-center sm:justify-start items-stretch">
           <span className="hidden sm:inline w-1.5 rounded-lg bg-indigo-50"></span>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-none uppercase text-indigo-50 text-center sm:text-start">
